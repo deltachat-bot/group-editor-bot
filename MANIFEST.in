@@ -1,2 +1,3 @@
 include src/group_editor_bot/*.xdc
 include src/group_editor_bot/*.jpg
+include src/group_editor_bot/pyinfra_assets/*
