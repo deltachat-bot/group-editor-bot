@@ -12,15 +12,16 @@ def deploy_group_editor_bot(
     :param unix_user: the existing UNIX user of the bot
     :param bot_email: the email address for the bot account
     :param bot_passwd: the password for the bot's email account
-    :param dbdir: the directory where the bot's data will be stored. default: ~/.config/team-bot/email@example.org
+    :param dbdir: the directory where the bot's data will be stored. default: ~/.config/group-editor-bot/email@example.org
     """
 
     git.config(
+        name="git config rebase.autoStash true",
         key="rebase.autoStash",
         value="true",
     )
     clone_repo = git.repo(
-        name="Pull the team-bot repository",
+        name="Pull the group-editor-bot repository",
         src="https://github.com/deltachat-bot/group-editor-bot",
         dest=f"/home/{unix_user}/group-editor-bot",
         rebase=True,
@@ -41,7 +42,7 @@ def deploy_group_editor_bot(
         )
 
     if not dbdir:
-        dbdir = f"/home/{unix_user}/.config/team_bot/{bot_email}/"
+        dbdir = f"/home/{unix_user}/.config/group-editor-bot/{bot_email}/"
     secrets = [
         "DEBUG=true",
         f"TEAMS_DBDIR={dbdir}",
