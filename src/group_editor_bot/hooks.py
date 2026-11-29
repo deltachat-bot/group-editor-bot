@@ -28,7 +28,7 @@ def command(event):
         snapshot.chat.send_message(text=snapshot.text[5:], file=snapshot.file)
     elif snapshot.text.startswith("/editor"):
         editor_path = str(
-            importlib.resources.files(__package__) / "durian-realtime-editor-v4.0.4.xdc"
+            importlib.resources.files(__package__) / "experintellia-md-docs-v0.5.0.xdc"
         )
         snapshot.chat.send_message(text=snapshot.text[8:], file=editor_path)
 
