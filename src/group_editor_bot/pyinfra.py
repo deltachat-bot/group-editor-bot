@@ -5,7 +5,7 @@ from pyinfra.operations import files, git, server, systemd
 
 
 def deploy_group_editor_bot(
-    unix_user: str, bot_email: str, bot_passwd: str, dbdir: str = None
+    unix_user: str, bot_email: str, bot_passwd: str, dbdir: str = None, branch: str = "main",
 ):
     """Deploy Group Editor Bot to a UNIX user, with specified credentials
 
@@ -13,6 +13,7 @@ def deploy_group_editor_bot(
     :param bot_email: the email address for the bot account
     :param bot_passwd: the password for the bot's email account
     :param dbdir: the directory where the bot's data will be stored. default: ~/.config/group-editor-bot/email@example.org
+    :param branch: the git branch of the bot
     """
 
     git.config(
@@ -24,6 +25,7 @@ def deploy_group_editor_bot(
         name="Pull the group-editor-bot repository",
         src="https://github.com/deltachat-bot/group-editor-bot",
         dest=f"/home/{unix_user}/group-editor-bot",
+        branch=branch,
         rebase=True,
         _su_user=unix_user,
         _use_su_login=True,
