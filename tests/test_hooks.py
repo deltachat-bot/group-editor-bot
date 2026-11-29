@@ -29,8 +29,8 @@ def test_delete_data(acfactory):
         ("/invite", None, "https://i.delta.chat", None, False),
         ("/pin", "hooks.py", "", "hooks.py", True),
         ("/pin test", "hooks.py", "test", "hooks.py", True),
-        ("/editor test", None, "test", "durian-realtime-editor-v4.0.4.xdc", True),
-        ("/editor", None, "", "durian-realtime-editor-v4.0.4.xdc", True),
+        ("/editor test", None, "test", "experintellia-md-docs-v0.5.0.xdc", True),
+        ("/editor", None, "", "experintellia-md-docs-v0.5.0.xdc", True),
     ],
 )
 def test_commands(bot, group, joiner, log, text, file, r_text, r_file, resend):
