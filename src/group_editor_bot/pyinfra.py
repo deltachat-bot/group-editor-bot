@@ -5,7 +5,11 @@ from pyinfra.operations import files, git, server, systemd
 
 
 def deploy_group_editor_bot(
-    unix_user: str, bot_email: str, bot_passwd: str, dbdir: str = None, branch: str = "main",
+    unix_user: str,
+    bot_email: str,
+    bot_passwd: str,
+    dbdir: str = None,
+    branch: str = "main",
 ):
     """Deploy Group Editor Bot to a UNIX user, with specified credentials
 
