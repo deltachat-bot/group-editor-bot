@@ -50,7 +50,7 @@ def deploy_group_editor_bot(
         f"TEAMS_INIT_PASSWORD={bot_passwd}",
     ]
     env = "\n".join(secrets)
-    files.put(
+    secrets = files.put(
         name="upload secrets",
         src=StringIO(env),
         dest=f"/home/{unix_user}/.env",
@@ -66,7 +66,7 @@ def deploy_group_editor_bot(
         user=unix_user,
     )
 
-    files.template(
+    unit = files.template(
         name="upload group-editor-bot systemd unit",
         src=importlib.resources.files(__package__)
         / "pyinfra_assets"
@@ -78,24 +78,12 @@ def deploy_group_editor_bot(
         dbdir=dbdir,
     )
 
-    systemd.daemon_reload(
-        name=f"{unix_user}: load group-editor-bot systemd service",
-        user_name=unix_user,
-        user_mode=True,
-        _su_user=unix_user,
-        _use_su_login=True,
-    )
-
-    server.shell(
-        name=f"enable {unix_user}'s systemd units to auto-start at boot",
-        commands=[f"loginctl enable-linger {unix_user}"],
-    )
-
     systemd.service(
         name=f"{unix_user}: restart group-editor-bot systemd service",
         service="group-editor-bot.service",
         running=True,
-        restarted=True,
+        restarted=clone_repo.changed or secrets.changed or unit.changed,
+        daemon_reload=unit.changed,
         user_mode=True,
         _su_user=unix_user,
         _use_su_login=True,
