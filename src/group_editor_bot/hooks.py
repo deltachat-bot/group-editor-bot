@@ -101,7 +101,7 @@ def delete_data(chat: Chat):
 
 def main():
     """This is the CLI entry point."""
-    run_bot_cli(hooks)
+    run_bot_cli(hooks=hooks)
 
 
 if __name__ == "__main__":
